@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gouvernorat de Sidi Bouzid</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background: linear-gradient(135deg, #922b21 0%, #c0392b 100%);
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      background-color: white;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 0 0 10px 10px;
+    }
+
+    img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      border: 5px solid #f8f9fa;
+    }
+
+    h2 {
+      color: #922b21;
+      border-bottom: 3px solid #c0392b;
+      padding-bottom: 10px;
+      margin-top: 30px;
+    }
+
+    ul {
+      line-height: 1.8;
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 28px;
+      background: linear-gradient(to right, #922b21, #c0392b);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #7b241c, #922b21);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    
+    .highlight {
+      background: linear-gradient(135deg, #fbeee6 0%, #fadbd8 100%);
+      padding: 20px;
+      border-left: 6px solid #c0392b;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    
+    li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 10px;
+    }
+    
+    li:before {
+      content: "🔥";
+      color: #922b21;
+      position: absolute;
+      left: -20px;
+      top: 0;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-top: 5px solid #c0392b;
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #922b21;
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      font-size: 16px;
+      color: #555;
+      font-weight: 600;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .feature-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      display: block;
+      color: #922b21;
+    }
+    
+    .feature-name {
+      color: #922b21;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    
+    .quote {
+      font-style: italic;
+      color: #7f8c8d;
+      text-align: center;
+      padding: 20px;
+      border-top: 2px dashed #c0392b;
+      border-bottom: 2px dashed #c0392b;
+      margin: 25px 0;
+      font-size: 18px;
+    }
+    
+    .revolution-container {
+      background: linear-gradient(135deg, #fdedec 0%, #fadbd8 100%);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border: 2px solid #f1948a;
+    }
+    
+    .agriculture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .agriculture-card {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #922b21;
+    }
+    
+    .agriculture-title {
+      color: #922b21;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+    
+    .region-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    
+    .tag {
+      background: #fadbd8;
+      color: #922b21;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      border: 2px solid #f1948a;
+    }
+    
+    .date-icon {
+      color: #f1c40f;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .water-icon {
+      color: #3498db;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .development-icon {
+      color: #27ae60;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .plain-container {
+      background: #e8f8f5;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border-left: 5px solid #16a085;
+    }
+    
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .city-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      border-top: 4px solid #c0392b;
+    }
+    
+    .city-name {
+      color: #922b21;
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 style="font-size: 2.8em; margin-bottom: 10px;">🔥 Gouvernorat de Sidi Bouzid</h1>
+    <p style="font-size: 1.3em; margin: 0;">Étincelle de la Révolution et grenier agricole du centre</p>
+  </header>
+
+  <div class="container">
+
+    <img src="sidi bouzid.jpg" alt="Paysages agricoles de Sidi Bouzid">
+
+    <div class="quote">
+      "Sidi Bouzid, où l'immolation d'un vendeur ambulant a allumé l'étincelle qui a embrasé le monde arabe, où la terre généreuse nourrit la nation, et où la dignité s'est levée contre l'injustice"
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">6,994 km²</div>
+        <div class="stat-label">Superficie</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">430k+</div>
+        <div class="stat-label">Habitants</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Délégations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">17/12/2010</div>
+        <div class="stat-label">Date historique</div>
+      </div>
+    </div>
+
+    <div class="revolution-container">
+      <h3 style="color: #922b21; margin-top: 0;">⚡ Épisode de la Révolution</h3>
+      <p>Le 17 décembre 2010, Mohamed Bouazizi, un vendeur ambulant de Sidi Bouzid, s'immole par le feu 
+      pour protester contre la confiscation de sa marchandise et le harcèlement des autorités. 
+      Cet acte désespéré déclenche la Révolution tunisienne qui conduit à la chute du régime de Ben Ali 
+      et inspire le Printemps arabe.</p>
+    </div>
+
+    <div class="plain-container">
+      <h3 style="color: #16a085; margin-top: 0;">🌾 Plaine Fertile</h3>
+      <p>Sidi Bouzid est située dans une vaste plaine agricole au centre de la Tunisie. 
+      La région bénéficie de terres fertiles et d'un potentiel agricole important, 
+      mais fait face à des défis de développement et d'accès à l'eau.</p>
+    </div>
+
+    <h2>📌 Informations Générales</h2>
+    <ul>
+      <li><b>Capitale :</b> Sidi Bouzid (سيدي بوزيد)</li>
+      <li><b>Région :</b> Centre de la Tunisie, plaine intérieure</li>
+      <li><b>Population :</b> Environ 430 000 habitants</li>
+      <li><b>Superficie :</b> 6 994 km²</li>
+      <li><b>Altitude :</b> 200-300 mètres (région de plaine)</li>
+      <li><b>Surnoms :</b> "Étincelle de la Révolution", "Grenier du centre", "Terre de la dignité"</li>
+    </ul>
+
+    <div class="highlight">
+      <p><b>🌍 Impact mondial :</b> L'immolation de Mohamed Bouazizi à Sidi Bouzid a déclenché non seulement 
+      la Révolution tunisienne, mais aussi le Printemps arabe qui a touché une douzaine de pays 
+      du Moyen-Orient et d'Afrique du Nord, changeant le cours de l'histoire contemporaine.</p>
+    </div>
+
+    <h2>🌱 Agriculture et Productions</h2>
+    <div class="agriculture-grid">
+      <div class="agriculture-card">
+        <div class="agriculture-title">Céréaliculture</div>
+        <div>Blé dur, orge, production importante pour le marché national</div>
+      </div>
+      <div class="agriculture-card">
+        <div class="agriculture-title">Arboriculture</div>
+        <div>Amandiers, oliviers, figuiers, cultures adaptées au climat</div>
+      </div>
+      <div class="agriculture-card">
+        <div class="agriculture-title">Élevage</div>
+        <div>Ovin, caprin, bovin, production laitière et viande</div>
+      </div>
+      <div class="agriculture-card">
+        <div class="agriculture-title">Cultures maraîchères</div>
+        <div>Tomates, pommes de terre, oignons, agriculture sous serre</div>
+      </div>
+    </div>
+
+    <h2>💧 Défis Hydrauliques</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">💦</span>
+        <div class="feature-name">Sécheresse</div>
+        <div>Région semi-aride, stress hydrique chronique</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏗️</span>
+        <div class="feature-name">Barrages</div>
+        <div>Barrage de Sidi Saâd, gestion des ressources en eau</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌱</span>
+        <div class="feature-name">Irrigation</div>
+        <div>Systèmes d'irrigation modernes, économie d'eau</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <div class="feature-name">Changement climatique</div>
+        <div>Adaptation aux nouvelles conditions climatiques</div>
+      </div>
+    </div>
+
+    <h2>🏘️ Villes et Délégations</h2>
+    <div class="city-grid">
+      <div class="city-card">
+        <div class="city-name">Sidi Bouzid Ville</div>
+        <div>Capitale administrative, place Mohamed Bouazizi</div>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Bir El Hafey</div>
+        <div>Carrefour commercial, agriculture diversifiée</div>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Cebbala</div>
+        <div>Zone agricole importante, traditions rurales</div>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Menzel Bouzaiane</div>
+        <div>Région montagneuse, paysages contrastés</div>
+      </div>
+    </div>
+
+    <div class="region-tags">
+      <div class="tag">Sidi Bouzid Est</div>
+      <div class="tag">Sidi Bouzid Ouest</div>
+      <div class="tag">Bir El Hafey</div>
+      <div class="tag">Cebbala</div>
+      <div class="tag">Jilma</div>
+      <div class="tag">Meknassy</div>
+      <div class="tag">Menzel Bouzaiane</div>
+      <div class="tag">Mezzouna</div>
+      <div class="tag">Ouled Haffouz</div>
+      <div class="tag">Regueb</div>
+      <div class="tag">Souk Jedid</div>
+      <div class="tag">Menzel Bouzelfa</div>
+    </div>
+
+    <h2>🔄 Développement et Projets</h2>
+    <ul>
+      <li><span class="development-icon">🏗️</span> <b>Programmes de développement :</b> Lutte contre la pauvreté et le chômage</li>
+      <li><b>Infrastructures :</b> Routes, écoles, centres de santé</li>
+      <li><b>Énergie renouvelable :</b> Projets solaires pour l'agriculture</li>
+      <li><b>Formation professionnelle :</b> Centres pour les jeunes</li>
+      <li><b>Microcrédit :</b> Soutien aux petits projets économiques</li>
+      <li><b>Coopératives :</b> Développement des coopératives agricoles</li>
+    </ul>
+
+    <h2>🎓 Éducation et Jeunesse</h2>
+    <ul>
+      <li><b>Université :</b> Antenne de l'Université de Gafsa</li>
+      <li><b>Lycées :</b> Enseignement secondaire général et technique</li>
+      <li><b>Formation agricole :</b> Centres de formation spécialisés</li>
+      <li><b>Jeunesse :</b> Forte proportion de jeunes dans la population</li>
+      <li><b>Chômage :</b> Défi majeur pour les diplômés</li>
+      <li><b>Migration :</b> Exode rural vers les villes côtières</li>
+    </ul>
+
+    <h2>🛣️ Infrastructures et Transport</h2>
+    <ul>
+      <li><b>Routes :</b> RN13, RN14, RN15 (carrefour routier)</li>
+      <li><b>Position centrale :</b> Entre le Nord et le Sud de la Tunisie</li>
+      <li><b>Transport :</b> Réseau de bus et louages</li>
+      <li><b>Proximité :</b> 260 km de Tunis, 140 km de Sfax</li>
+      <li><b>Accès :</b> Liaisons avec Kairouan, Kasserine, Gafsa</li>
+    </ul>
+
+    <h2>🎭 Culture et Mémoire</h2>
+    <ul>
+      <li><span class="date-icon">🗓️</span> <b>Commémorations :</b> Cérémonies du 17 décembre</li>
+      <li><b>Monuments :</b> Statue de Mohamed Bouazizi, mémorials</li>
+      <li><b>Documentaires :</b> Plusieurs films sur la révolution</li>
+      <li><b>Art :</b> Fresques murales, expressions artistiques</li>
+      <li><b>Traditions :</b> Musique et danses rurales</li>
+      <li><b>Cuisine :</b> Plats traditionnels à base de céréales</li>
+    </ul>
+
+    <h2>🌍 Solidarité Internationale</h2>
+    <ul>
+      <li><b>Visites officielles :</b> Dignitaires internationaux venus rendre hommage</li>
+      <li><b>Documentation :</b> Archives de la révolution préservées</li>
+      <li><b>Recherche :</b> Études académiques sur le Printemps arabe</li>
+      <li><b>Tourisme mémoriel :</b> Visite des lieux historiques</li>
+      <li><b>Échanges :</b> Collaboration avec d'autres régions en lutte</li>
+    </ul>
+
+    <h2>🌳 Environnement et Durabilité</h2>
+    <ul>
+      <li><span class="water-icon">💧</span> <b>Gestion de l'eau :</b> Techniques d'irrigation économes</li>
+      <li><b>Désertification :</b> Lutte contre l'avancée du désert</li>
+      <li><b>Agriculture durable :</b> Pratiques respectueuses de l'environnement</li>
+      <li><b>Énergie solaire :</b> Potentiel important pour l'irrigation</li>
+      <li><b>Biodiversité :</b> Préservation des écosystèmes steppiques</li>
+    </ul>
+
+    <div class="highlight">
+      <p><b>💡 Symbole d'espoir :</b> Sidi Bouzid est devenue un symbole mondial de la lutte pour la dignité 
+      et les droits sociaux. La statue de Mohamed Bouazizi et la place qui porte son nom sont devenues 
+      des lieux de pèlerinage pour ceux qui croient en la justice sociale et la liberté.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="index.html" class="btn">⬅ Retour à la carte de la Tunisie</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 - Carte Interactive de la Tunisie</p>
+    <p>Gouvernorat de Sidi Bouzid - Étincelle de la Révolution et terre de dignité</p>
+    <p style="font-size: 0.9em; margin-top: 10px; color: #bdc3c7;">"Là où un geste de désespoir est devenu un cri de liberté, où la terre nourrit les corps et où la mémoire nourrit les âmes"</p>
+  </footer>
+
+</body>
+</html>

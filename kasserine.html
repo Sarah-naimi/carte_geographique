@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gouvernorat de Kasserine</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background: linear-gradient(135deg, #7d6608 0%, #b7950b 100%);
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      background-color: white;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 0 0 10px 10px;
+    }
+
+    img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      border: 5px solid #f8f9fa;
+    }
+
+    h2 {
+      color: #7d6608;
+      border-bottom: 3px solid #b7950b;
+      padding-bottom: 10px;
+      margin-top: 30px;
+    }
+
+    ul {
+      line-height: 1.8;
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 28px;
+      background: linear-gradient(to right, #7d6608, #b7950b);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #5d4d06, #7d6608);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    
+    .highlight {
+      background: linear-gradient(135deg, #fef9e7 0%, #fcf3cf 100%);
+      padding: 20px;
+      border-left: 6px solid #b7950b;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    
+    li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 10px;
+    }
+    
+    li:before {
+      content: "⛰️";
+      color: #7d6608;
+      position: absolute;
+      left: -20px;
+      top: 0;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-top: 5px solid #b7950b;
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #7d6608;
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      font-size: 16px;
+      color: #555;
+      font-weight: 600;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .feature-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      display: block;
+      color: #7d6608;
+    }
+    
+    .feature-name {
+      color: #7d6608;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    
+    .quote {
+      font-style: italic;
+      color: #7f8c8d;
+      text-align: center;
+      padding: 20px;
+      border-top: 2px dashed #b7950b;
+      border-bottom: 2px dashed #b7950b;
+      margin: 25px 0;
+      font-size: 18px;
+    }
+    
+    .mountain-container {
+      background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border: 2px solid #f8c471;
+    }
+    
+    .historical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .historical-card {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #7d6608;
+    }
+    
+    .historical-title {
+      color: #7d6608;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+    
+    .region-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    
+    .tag {
+      background: #fdebd0;
+      color: #7d6608;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      border: 2px solid #f8c471;
+    }
+    
+    .forest-icon {
+      color: #27ae60;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .water-icon {
+      color: #3498db;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .revolution-icon {
+      color: #c0392b;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .development-container {
+      background: #e8f6f3;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border-left: 5px solid #16a085;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 style="font-size: 2.8em; margin-bottom: 10px;">⛰️ Gouvernorat de Kasserine</h1>
+    <p style="font-size: 1.3em; margin: 0;">Toit de la Tunisie et berceau de la Révolution</p>
+  </header>
+
+  <div class="container">
+
+    <img src="kasserine.jpg" alt="Montagnes et paysages de Kasserine">
+
+    <div class="quote">
+      "Kasserine, où les montagnes touchent le ciel, où les forêts murmurent les secrets des résistants, et où la terre a tremblé pour donner naissance à la liberté"
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">8,260 km²</div>
+        <div class="stat-label">Superficie</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">450k+</div>
+        <div class="stat-label">Habitants</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">13</div>
+        <div class="stat-label">Délégations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1544m</div>
+        <div class="stat-label">Altitude max</div>
+      </div>
+    </div>
+
+    <div class="mountain-container">
+      <h3 style="color: #7d6608; margin-top: 0;">🏔️ Toit de la Tunisie</h3>
+      <p>Kasserine abrite le point culminant de la Tunisie : le Djebel Chambi (1 544 mètres). 
+      Cette chaîne montagneuse des Monts de Tébessa forme une barrière naturelle entre la Tunisie 
+      et l'Algérie, créant un écosystème unique et des paysages spectaculaires.</p>
+    </div>
+
+    <div class="development-container">
+      <h3 style="color: #16a085; margin-top: 0;">🔄 Région en Développement</h3>
+      <p>Kasserine est classée parmi les régions prioritaires pour le développement en Tunisie. 
+      Des programmes spécifiques visent à réduire les disparités régionales et à valoriser 
+      le potentiel économique de cette zone stratégique.</p>
+    </div>
+
+    <h2>📌 Informations Générales</h2>
+    <ul>
+      <li><b>Capitale :</b> Kasserine (القصرين)</li>
+      <li><b>Région :</b> Centre-ouest de la Tunisie, région frontalière</li>
+      <li><b>Population :</b> Environ 450 000 habitants</li>
+      <li><b>Superficie :</b> 8 260 km² (un des plus grands gouvernorats)</li>
+      <li><b>Altitude moyenne :</b> 600-700 mètres</li>
+      <li><b>Surnoms :</b> "Toit de la Tunisie", "Berceau de la Révolution", "Poumon vert"</li>
+    </ul>
+
+    <div class="highlight">
+      <p><b>🔥 Révolution de 2011 :</b> Kasserine a joué un rôle crucial dans la Révolution tunisienne. 
+      Les premières manifestations massives et les premiers martyrs de la révolution sont originaires 
+      de cette région, faisant de Kasserine un symbole de la lutte pour la dignité et la justice sociale.</p>
+    </div>
+
+    <h2>🌳 Environnement et Ressources Naturelles</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🌲</span>
+        <div class="feature-name">Parc National</div>
+        <div>Parc national du Djebel Chambi, réserve de biosphère</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💧</span>
+        <div class="feature-name">Ressources en Eau</div>
+        <div>Sources, barrages, nappes phréatiques importantes</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⛏️</span>
+        <div class="feature-name">Mines</div>
+        <div>Phosphates, marbre, pierres de construction</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌡️</span>
+        <div class="feature-name">Climat Frais</div>
+        <div>Hivers froids avec neige, étés tempérés</div>
+      </div>
+    </div>
+
+    <h2>🏺 Patrimoine Historique</h2>
+    <div class="historical-grid">
+      <div class="historical-card">
+        <div class="historical-title">Cillium (Kasserine antique)</div>
+        <div>Ville romaine importante, arc de triomphe, mausolées</div>
+      </div>
+      <div class="historical-card">
+        <div class="historical-title">Site de Thélepte</div>
+        <div>Cité romaine et byzantine, basiliques paléochrétiennes</div>
+      </div>
+      <div class="historical-card">
+        <div class="historical-title">Mausolée des Flavii</div>
+        <div>Tombeau romain bien conservé, architecture funéraire</div>
+      </div>
+      <div class="historical-card">
+        <div class="historical-title">Fortifications byzantines</div>
+        <div>Limes tripolitanus, système défensif frontalier</div>
+      </div>
+    </div>
+
+    <h2>🌾 Économie et Productions</h2>
+    <ul>
+      <li><span class="forest-icon">🌲</span> <b>Exploitation forestière :</b> Pin d'Alep, chêne vert, genévrier</li>
+      <li><span class="water-icon">💧</span> <b>Agriculture :</b> Céréales, arboriculture (pommiers, poiriers)</li>
+      <li><b>Élevage :</b> Ovin, caprin, apiculture montagnarde</li>
+      <li><b>Industrie :</b> Cimenterie, matériaux de construction</li>
+      <li><b>Mines :</b> Phosphates (gisements importants)</li>
+      <li><b>Tourisme :</b> Écotourisme, tourisme de montagne</li>
+    </ul>
+
+    <h2>🏘️ Villes et Délégations</h2>
+    <div class="region-tags">
+      <div class="tag">Kasserine Nord</div>
+      <div class="tag">Kasserine Sud</div>
+      <div class="tag">Eïdoun</div>
+      <div class="tag">Fériana</div>
+      <div class="tag">Foussana</div>
+      <div class="tag">Haïdra</div>
+      <div class="tag">Hassi El Frid</div>
+      <div class="tag">Jedelienne</div>
+      <div class="tag">Majel Bel Abbès</div>
+      <div class="tag">Sbeïtla</div>
+      <div class="tag">Sbiba</div>
+      <div class="tag">Thala</div>
+      <div class="tag">Thélepte</div>
+    </div>
+
+    <h2>🚧 Défis et Opportunités</h2>
+    <ul>
+      <li><b>Développement régional :</b> Programmes de lutte contre la pauvreté</li>
+      <li><b>Infrastructures :</b> Amélioration des routes, électricité, eau potable</li>
+      <li><b>Emploi :</b> Création d'emplois pour les jeunes diplômés</li>
+      <li><b>Éducation :</b> Construction d'écoles et de centres de formation</li>
+      <li><b>Santé :</b> Modernisation des structures sanitaires</li>
+      <li><b>Connectivité :</b> Développement des télécommunications</li>
+    </ul>
+
+    <h2>🎓 Éducation et Formation</h2>
+    <ul>
+      <li><b>Université de Kairouan :</b> Antenne à Kasserine</li>
+      <li><b>Instituts supérieurs :</b> Études technologiques, formation professionnelle</li>
+      <li><b>Écoles forestières :</b> Formation en gestion des ressources naturelles</li>
+      <li><b>Centres de formation :</b> Métiers du bâtiment, artisanat</li>
+      <li><b>Lycées techniques :</b> Préparation aux métiers spécialisés</li>
+    </ul>
+
+    <h2>🛣️ Infrastructures et Transport</h2>
+    <ul>
+      <li><b>Routes :</b> RN13, RN15, routes de montagne</li>
+      <li><b>Frontière :</b> Proximité de la frontière algérienne</li>
+      <li><b>Ligne ferroviaire :</b> Liaison avec Sfax et Tunis</li>
+      <li><b>Transport :</b> Réseau de bus et louages</li>
+      <li><b>Projets :</b> Amélioration de la route nationale 13</li>
+    </ul>
+
+    <h2>🌿 Biodiversité et Conservation</h2>
+    <ul>
+      <li><b>Parc national :</b> Protection du mouflon à manchettes</li>
+      <li><b>Flore endémique :</b> Espèces rares de la flore méditerranéenne</li>
+      <li><b>Oiseaux :</b> Zone importante pour les rapaces</li>
+      <li><b>Forêts :</b> Reboisement, lutte contre la désertification</li>
+      <li><b>Écotourisme :</b> Développement durable du tourisme nature</li>
+    </ul>
+
+    <h2>🎭 Culture et Traditions</h2>
+    <ul>
+      <li><span class="revolution-icon">🔥</span> <b>Mémoire révolutionnaire :</b> Commémorations, monuments aux martyrs</li>
+      <li><b>Musique :</b> Traditions berbères, chants de montagne</li>
+      <li><b>Artisanat :</b> Tapis, vannerie, produits en laine</li>
+      <li><b>Cuisine :</b> Plats montagnards, fromages locaux, miel</li>
+      <li><b>Festivals :</b> Festival du Djebel Chambi, fêtes locales</li>
+      <li><b>Architecture :</b> Maisons en pierre, greniers fortifiés</li>
+    </ul>
+
+    <div class="highlight">
+      <p><b>💡 Potentiel économique :</b> Kasserine possède d'importantes réserves de phosphate 
+      non exploitées qui pourraient transformer l'économie régionale. Le gouvernorat dispose 
+      également d'un potentiel important pour les énergies renouvelables (solaire, éolien).</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="index.html" class="btn">⬅ Retour à la carte de la Tunisie</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 - Carte Interactive de la Tunisie</p>
+    <p>Gouvernorat de Kasserine - Toit de la Tunisie et berceau de la Révolution</p>
+    <p style="font-size: 0.9em; margin-top: 10px; color: #bdc3c7;">"Là où les montagnes portent les rêves d'une nation et où le courage a écrit les premières pages de la liberté"</p>
+  </footer>
+
+</body>
+</html>

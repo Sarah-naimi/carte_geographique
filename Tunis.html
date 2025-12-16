@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gouvernorat de Tunis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background: linear-gradient(135deg, #b30000 0%, #e60000 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      background-color: white;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      border-radius: 0 0 15px 15px;
+    }
+
+    img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      border: 6px solid #f8f9fa;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #b30000;
+      border-bottom: 3px solid #e60000;
+      padding-bottom: 12px;
+      margin-top: 35px;
+      font-size: 28px;
+    }
+
+    ul {
+      line-height: 1.9;
+      padding-left: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 16px 32px;
+      background: linear-gradient(to right, #b30000, #e60000);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(179, 0, 0, 0.2);
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #990000, #b30000);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(179, 0, 0, 0.3);
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 50px;
+    }
+    
+    .highlight {
+      background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 100%);
+      padding: 25px;
+      border-left: 6px solid #e60000;
+      margin: 30px 0;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    
+    li {
+      margin-bottom: 12px;
+      position: relative;
+      padding-left: 15px;
+    }
+    
+    li:before {
+      content: "🏛️";
+      color: #b30000;
+      position: absolute;
+      left: -25px;
+      top: 0;
+      font-size: 18px;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      border-top: 6px solid #e60000;
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    
+    .stat-number {
+      font-size: 36px;
+      font-weight: bold;
+      color: #b30000;
+      margin-bottom: 12px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .stat-label {
+      font-size: 17px;
+      color: #555;
+      font-weight: 600;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 25px 0;
+    }
+    
+    .feature-card {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 10px;
+      border: 2px solid #e0e0e0;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      border-color: #b30000;
+    }
+    
+    .feature-icon {
+      font-size: 45px;
+      margin-bottom: 18px;
+      display: block;
+      color: #b30000;
+    }
+    
+    .feature-name {
+      color: #b30000;
+      font-weight: bold;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+    
+    .quote {
+      font-style: italic;
+      color: #7f8c8d;
+      text-align: center;
+      padding: 25px;
+      border-top: 3px dashed #e60000;
+      border-bottom: 3px dashed #e60000;
+      margin: 30px 0;
+      font-size: 20px;
+      background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+      border-radius: 10px;
+    }
+    
+    .capital-container {
+      background: linear-gradient(135deg, #fff0f0 0%, #ffe6e6 100%);
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+      border: 3px solid #ff9999;
+    }
+    
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin: 25px 0;
+    }
+    
+    .heritage-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 5px solid #b30000;
+      transition: transform 0.3s ease;
+    }
+    
+    .heritage-card:hover {
+      transform: translateX(5px);
+    }
+    
+    .heritage-title {
+      color: #b30000;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+    
+    .region-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 25px 0;
+    }
+    
+    .tag {
+      background: linear-gradient(135deg, #ffcccc 0%, #ff9999 100%);
+      color: #b30000;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      border: 2px solid #ff6666;
+      transition: all 0.3s ease;
+    }
+    
+    .tag:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(179, 0, 0, 0.2);
+    }
+    
+    .economy-icon {
+      color: #2c3e50;
+      font-size: 22px;
+      margin-right: 8px;
+    }
+    
+    .culture-icon {
+      color: #8e44ad;
+      font-size: 22px;
+      margin-right: 8px;
+    }
+    
+    .education-icon {
+      color: #27ae60;
+      font-size: 22px;
+      margin-right: 8px;
+    }
+    
+    .modern-container {
+      background: linear-gradient(135deg, #e8f4fc 0%, #d4e6f1 100%);
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+      border-left: 5px solid #3498db;
+    }
+    
+    .district-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    .district-card {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      border-top: 5px solid #b30000;
+      transition: all 0.3s ease;
+    }
+    
+    .district-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .district-name {
+      color: #b30000;
+      font-weight: bold;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    
+    .timeline {
+      background: #f9f9f9;
+      padding: 25px;
+      border-radius: 10px;
+      margin: 30px 0;
+      border-left: 5px solid #b30000;
+    }
+    
+    .timeline-item {
+      margin-bottom: 20px;
+      padding-left: 20px;
+      border-left: 3px solid #e60000;
+    }
+    
+    .timeline-year {
+      color: #b30000;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 style="font-size: 3.2em; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">🏛️ Gouvernorat de Tunis</h1>
+    <p style="font-size: 1.4em; margin: 0; opacity: 0.95;">Capitale millénaire de la Tunisie et cœur battant de la nation</p>
+  </header>
+
+  <div class="container">
+
+    <img src="tunis-bab-bahr.jpg" alt="Vue panoramique de Tunis">
+
+    <div class="quote">
+      "Tunis, où les minarets de la Médina dialoguent avec les gratte-ciel modernes, où l'histoire de Carthage murmure à l'oreille du présent, et où l'âme de la Tunisie bat au rythme de l'avenir"
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">346 km²</div>
+        <div class="stat-label">Superficie</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1.05M</div>
+        <div class="stat-label">Habitants</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15</div>
+        <div class="stat-label">Délégations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">814</div>
+        <div class="stat-label">Fondation</div>
+      </div>
+    </div>
+
+    <div class="capital-container">
+      <h3 style="color: #b30000; margin-top: 0; font-size: 26px;">👑 Capitale Millénaire</h3>
+      <p style="font-size: 18px; line-height: 1.7;">Fondée au 9ème siècle, Tunis est devenue la capitale de la Tunisie en 1159 sous les Almohades. 
+      Ville-carrefour entre l'Afrique et l'Europe, elle a successivement été influencée par les Berbères, 
+      les Arabes, les Ottomans et les Français, créant un riche melting-pot culturel unique en Méditerranée.</p>
+    </div>
+
+    <div class="modern-container">
+      <h3 style="color: #3498db; margin-top: 0; font-size: 26px;">🏙️ Métropole Moderne</h3>
+      <p style="font-size: 18px; line-height: 1.7;">Tunis est le principal centre économique, politique et culturel de la Tunisie. 
+      Avec son quartier des affaires modernes, ses universités prestigieuses, ses centres commerciaux 
+      et son infrastructure de transport développée, la ville incarne la Tunisie du 21ème siècle tout 
+      en préservant son patrimoine historique exceptionnel.</p>
+    </div>
+
+    <h2>📌 Informations Fondamentales</h2>
+    <ul>
+      <li><b>Capitale :</b> Tunis (تونس) - cœur administratif et politique</li>
+      <li><b>Région :</b> Nord-est de la Tunisie, golfe de Tunis</li>
+      <li><b>Population :</b> 1,05 million d'habitants (aire urbaine : 2,7 millions)</li>
+      <li><b>Superficie :</b> 346 km² (le plus petit mais plus dense gouvernorat)</li>
+      <li><b>Fondation :</b> 814 av. J.-C. (Carthage), Tunis actuelle : 9ème siècle</li>
+      <li><b>Surnoms :</b> "La Blanche", "Perle de la Méditerranée", "Cœur de la Tunisie"</li>
+    </ul>
+
+    <div class="highlight">
+      <p style="font-size: 18px;"><b>🏛️ Patrimoine UNESCO :</b> La Médina de Tunis est classée au patrimoine mondial de l'UNESCO 
+      depuis 1979. Avec ses 700 monuments historiques, ses souks animés et son architecture arabo-musulmane 
+      préservée, elle représente un témoignage exceptionnel de la civilisation urbaine islamique.</p>
+    </div>
+
+    <h2>🏺 Patrimoine Historique Exceptionnel</h2>
+    <div class="heritage-grid">
+      <div class="heritage-card">
+        <div class="heritage-title">Médina de Tunis</div>
+        <div>Fondée en 698, 280 hectares, 700 monuments classés, labyrinthe de ruelles et souks</div>
+      </div>
+      <div class="heritage-card">
+        <div class="heritage-title">Site de Carthage</div>
+        <div>Classé UNESCO, ancienne rivale de Rome, thermes d'Antonin, théâtre romain</div>
+      </div>
+      <div class="heritage-card">
+        <div class="heritage-title">Musée du Bardo</div>
+        <div>Plus grand musée archéologique du Maghreb, célèbre pour ses mosaïques romaines</div>
+      </div>
+      <div class="heritage-card">
+        <div class="heritage-title">Mosquée Zitouna</div>
+        <div>Fondée en 732, plus ancienne mosquée de Tunis, centre intellectuel historique</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <h3 style="color: #b30000; margin-top: 0;">📜 Chronologie Historique</h3>
+      <div class="timeline-item">
+        <div class="timeline-year">814 av. J.-C.</div>
+        <div>Fondation de Carthage par la princesse phénicienne Didon</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">698 ap. J.-C.</div>
+        <div>Fondation de Tunis par les Arabes sous Hassan Ibn Nooman</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1574</div>
+        <div>Tunis devient capitale de la Régence ottomane</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1881-1956</div>
+        <div>Protectorat français, développement urbain moderne</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1956</div>
+        <div>Tunis capitale de la Tunisie indépendante</div>
+      </div>
+    </div>
+
+    <h2>🏙️ Quartiers et Districts</h2>
+    <div class="district-grid">
+      <div class="district-card">
+        <div class="district-name">Médina Historique</div>
+        <div>Cœur historique, souks traditionnels, architecture arabo-andalouse</div>
+      </div>
+      <div class="district-card">
+        <div class="district-name">Avenue Habib Bourguiba</div>
+        <div>Artère principale, architecture haussmannienne, cafés historiques</div>
+      </div>
+      <div class="district-card">
+        <div class="district-name">Lac de Tunis</div>
+        <div>Quartier d'affaires moderne, tours, centres commerciaux</div>
+      </div>
+      <div class="district-card">
+        <div class="district-name">Carthage-Sidi Bou Saïd</div>
+        <div>Quartiers résidentiels prestigieux, sites historiques, vue sur la mer</div>
+      </div>
+    </div>
+
+    <h2>🎭 Vie Culturelle et Intellectuelle</h2>
+    <div class="region-tags">
+      <div class="tag">Théâtre municipal</div>
+      <div class="tag">Opéra de Tunis</div>
+      <div class="tag">Cinémathèque</div>
+      <div class="tag">Festival de Carthage</div>
+      <div class="tag">Festival de la Médina</div>
+      <div class="tag">Salon du livre</div>
+      <div class="tag">Musées (Bardo, Carthage, Art Moderne)</div>
+      <div class="tag">Galerie d'art contemporain</div>
+    </div>
+
+    <h2>💰 Économie et Administration</h2>
+    <ul>
+      <li><span class="economy-icon">🏛️</span> <b>Administration :</b> Siège du gouvernement, ministères, ambassades</li>
+      <li><span class="economy-icon">💼</span> <b>Finance :</b> Bourse de Tunis, sièges sociaux des banques et entreprises</li>
+      <li><span class="economy-icon">🏭</span> <b>Industrie :</b> Secteur tertiaire dominant, sièges sociaux, services</li>
+      <li><b>Tourisme :</b> Tourisme d'affaires, culturel, congrès et séminaires</li>
+      <li><b>Commerce :</b> Centres commerciaux, souks traditionnels, marché central</li>
+      <li><b>Médias :</b> Sièges des chaînes de télévision, radios, journaux nationaux</li>
+    </ul>
+
+    <h2>🎓 Éducation et Recherche</h2>
+    <ul>
+      <li><span class="education-icon">🎓</span> <b>Universités :</b> Université de Tunis, Université de Carthage, Université de la Manouba</li>
+      <li><b>Grandes écoles :</b> École Polytechnique, ESSEC, ISG, IHEC</li>
+      <li><b>Recherche :</b> CNRS tunisien, instituts de recherche, laboratoires</li>
+      <li><b>Bibliothèques :</b> Bibliothèque nationale, bibliothèques universitaires</li>
+      <li><b>Formation :</b> Centres de formation professionnelle, écoles spécialisées</li>
+    </ul>
+
+    <h2>🏥 Santé et Services</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🏥</span>
+        <div class="feature-name">Centres Hospitaliers</div>
+        <div>CHU Charles Nicolle, hôpital La Rabta, cliniques privées de pointe</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚇</span>
+        <div class="feature-name">Transports</div>
+        <div>Métro léger, réseau de bus, taxis, aéroport international Tunis-Carthage</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏟️</span>
+        <div class="feature-name">Sports</div>
+        <div>Stade olympique de Radès, clubs sportifs, équipements modernes</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌳</span>
+        <div class="feature-name">Espaces Verts</div>
+        <div>Parc du Belvédère, jardins, promenades, ceinture verte</div>
+      </div>
+    </div>
+
+    <h2>🏘️ Délégations (Arrondissements)</h2>
+    <p style="font-size: 17px; line-height: 1.7;">Les 15 délégations du gouvernorat de Tunis sont : Bab Bhar, Bab Souika, Cité El Khadra, El Kabaria, El Menzah, El Omrane, El Omrane Supérieur, Ettahrir, Ezzouhour, Hraïria, La Goulette, La Marsa, Le Bardo, Le Kram et Sidi El Béchir.</p>
+
+    <h2>🌍 Relations Internationales</h2>
+    <ul>
+      <li><b>Diplomatie :</b> Siège des organisations internationales, ambassades</li>
+      <li><b>Coopération :</b> Jumelages avec des villes du monde entier</li>
+      <li><b>Événements :</b> Accueil de sommets internationaux, conférences</li>
+      <li><b>Échanges :</b> Coopération universitaire, échanges culturels</li>
+      <li><b>Tourisme :</b> Destination pour le tourisme d'affaires international</li>
+    </ul>
+
+    <h2>🎨 Art et Créativité</h2>
+    <ul>
+      <li><span class="culture-icon">🎨</span> <b>Art contemporain :</b> Galeries, ateliers d'artistes, street art</li>
+      <li><span class="culture-icon">🎭</span> <b>Théâtre et cinéma :</b> Productions locales, festivals, écoles d'art</li>
+      <li><span class="culture-icon">🎵</span> <b>Musique :</b> Orchestre symphonique, musique traditionnelle, scène alternative</li>
+      <li><b>Design :</b> Designers tunisiens, boutiques créatives, événements mode</li>
+      <li><b>Cuisine :</b> Restaurants gastronomiques, cuisine traditionnelle revisitée</li>
+      <li><b>Artisanat :</b> Souks de la Médina, ateliers traditionnels, créations modernes</li>
+    </ul>
+
+    <div class="highlight">
+      <p style="font-size: 18px;"><b>💡 Innovation et futur :</b> Tunis développe des projets de smart city, de mobilité durable 
+      et de transformation numérique. La ville accueille également un écosystème startup dynamique 
+      avec des incubateurs, des espaces de coworking et des événements tech internationaux.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="index.html" class="btn">⬅ Retour à la carte de la Tunisie</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p style="font-size: 18px;">© 2025 - Carte Interactive de la Tunisie</p>
+    <p style="font-size: 20px; margin: 10px 0;">Gouvernorat de Tunis - Capitale millénaire et cœur de la nation</p>
+    <p style="font-size: 16px; margin-top: 15px; color: #bdc3c7; font-style: italic;">
+      "Là où chaque pierre raconte l'histoire, chaque rue porte une mémoire, et chaque génération écrit l'avenir de la Tunisie"
+    </p>
+  </footer>
+
+</body>
+</html>

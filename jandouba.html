@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gouvernorat de Jendouba</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      background-color: white;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 0 0 10px 10px;
+    }
+
+    img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      border: 5px solid #f8f9fa;
+    }
+
+    h2 {
+      color: #8e44ad;
+      border-bottom: 3px solid #9b59b6;
+      padding-bottom: 10px;
+      margin-top: 30px;
+    }
+
+    ul {
+      line-height: 1.8;
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 28px;
+      background: linear-gradient(to right, #8e44ad, #9b59b6);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #7d3c98, #8e44ad);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    
+    .highlight {
+      background: linear-gradient(135deg, #f4ecf7 0%, #e8daef 100%);
+      padding: 20px;
+      border-left: 6px solid #9b59b6;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    
+    li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 10px;
+    }
+    
+    li:before {
+      content: "⛰️";
+      color: #8e44ad;
+      position: absolute;
+      left: -20px;
+      top: 0;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-top: 5px solid #9b59b6;
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #8e44ad;
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      font-size: 16px;
+      color: #555;
+      font-weight: 600;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .feature-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      text-align: center;
+    }
+    
+    .feature-icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    
+    .feature-name {
+      color: #8e44ad;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    
+    .quote {
+      font-style: italic;
+      color: #7f8c8d;
+      text-align: center;
+      padding: 20px;
+      border-top: 2px dashed #9b59b6;
+      border-bottom: 2px dashed #9b59b6;
+      margin: 25px 0;
+      font-size: 18px;
+    }
+    
+    .nature-container {
+      background: linear-gradient(135deg, #f9f4fb 0%, #f0e6f5 100%);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border: 2px solid #d7bde2;
+    }
+    
+    .archaeology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .site-card {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #8e44ad;
+    }
+    
+    .site-title {
+      color: #8e44ad;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+    
+    .region-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    
+    .tag {
+      background: #e8daef;
+      color: #8e44ad;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      border: 2px solid #c39bd3;
+    }
+    
+    .water-icon {
+      color: #3498db;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .forest-icon {
+      color: #27ae60;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 style="font-size: 2.8em; margin-bottom: 10px;">⛰️ Gouvernorat de Jendouba</h1>
+    <p style="font-size: 1.3em; margin: 0;">La terre des montagnes majestueuses et des ruines romaines</p>
+  </header>
+
+  <div class="container">
+
+    <img src="jendouba.jpg" alt="Montagnes et paysages de Jendouba">
+
+    <div class="quote">
+      "Jendouba, où les montagnes touchent les nuages, où les ruines romaines murmurent l'histoire, et où les forêts anciennes abritent des secrets millénaires"
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">3,102 km²</div>
+        <div class="stat-label">Superficie</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">410k+</div>
+        <div class="stat-label">Habitants</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">9</div>
+        <div class="stat-label">Délégations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1544m</div>
+        <div class="stat-label">Altitude max</div>
+      </div>
+    </div>
+
+    <div class="nature-container">
+      <h3 style="color: #8e44ad; margin-top: 0;">🌲 Caractéristiques Naturelles Uniques</h3>
+      <p>Jendouba est caractérisée par son relief montagneux (massif de la Kroumirie), ses forêts denses de chênes-lièges, 
+      ses sources d'eau abondantes et son climat humide. C'est la région la plus arrosée de Tunisie.</p>
+    </div>
+
+    <h2>📌 Informations Générales</h2>
+    <ul>
+      <li><b>Capitale :</b> Jendouba (anciennement Souk El Arba)</li>
+      <li><b>Région :</b> Nord-ouest de la Tunisie, frontière algérienne</li>
+      <li><b>Population :</b> Environ 410 000 habitants</li>
+      <li><b>Superficie :</b> 3 102 km²</li>
+      <li><b>Altitude moyenne :</b> 143 m (ville de Jendouba)</li>
+      <li><b>Surnoms :</b> "Le poumon vert", "Terre des cascades", "Région des ruines"</li>
+    </ul>
+
+    <div class="highlight">
+      <p><b>⛰️ Caractéristique unique :</b> Jendouba abrite le point culminant de la Tunisie (Djebel Chambi, 1 544 m) 
+      et la région forestière la plus étendue du pays. C'est aussi la région la plus humide avec des précipitations dépassant 1 500 mm/an.</p>
+    </div>
+
+    <h2>🏺 Richesse Archéologique Exceptionnelle</h2>
+    <div class="archaeology-grid">
+      <div class="site-card">
+        <div class="site-title">Bulla Regia</div>
+        <div>Ville romaine unique avec maisons souterraines, classée UNESCO</div>
+      </div>
+      <div class="site-card">
+        <div class="site-title">Chemtou</div>
+        <div>Carrières de marbre jaune antique, musée archéologique</div>
+      </div>
+      <div class="site-card">
+        <div class="site-title">Dougga</div>
+        <div>Capitale numide puis romaine, site UNESCO exceptionnel</div>
+      </div>
+      <div class="site-card">
+        <div class="site-title">Aïn Tounga</div>
+        <div>Fortifications byzantines et ruines romaines</div>
+      </div>
+    </div>
+
+    <h2>🌳 Environnement et Ressources Naturelles</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🌲</span>
+        <div class="feature-name">Forêts de Kroumirie</div>
+        <div>Plus grande forêt de chênes-lièges d'Afrique</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💧</span>
+        <div class="feature-name">Ressources en eau</div>
+        <div>Sources, rivières, plus grande pluviométrie</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⛰️</span>
+        <div class="feature-name">Massif montagneux</div>
+        <div>Djebel Chambi (1 544m), plus haut sommet</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🦌</span>
+        <div class="feature-name">Faune sauvage</div>
+        <div>Sangliers, renards, rapaces, biodiversité unique</div>
+      </div>
+    </div>
+
+    <h2>🏞️ Sites Naturels Remarquables</h2>
+    <div class="region-tags">
+      <div class="tag">Cascades de Bargou</div>
+      <div class="tag">Forêt d'El Feidja</div>
+      <div class="tag">Parc national de Jebel Serj</div>
+      <div class="tag">Gorges de l'Oued Khalled</div>
+      <div class="tag">Sources d'Aïn Draham</div>
+      <div class="tag">Montagnes de Kroumirie</div>
+      <div class="tag">Lac de barrage de Sidi Salem</div>
+      <div class="tag">Réserve naturelle de Dar Chichou</div>
+    </div>
+
+    <h2>🌾 Économie et Activités</h2>
+    <ul>
+      <li><b>Agriculture de montagne :</b> Arboriculture (pommiers, poiriers), cultures vivrières</li>
+      <li><b>Exploitation forestière :</b> Liège, bois, produits forestiers</li>
+      <li><b>Tourisme :</b> Tourisme archéologique, écologique, thermal</li>
+      <li><b>Élevage :</b> Bovins, ovins, apiculture</li>
+      <li><b>Artisanat :</b> Tapis, vannerie, produits du liège</li>
+      <li><b>Thermalisme :</b> Sources thermales à Aïn Draham</li>
+    </ul>
+
+    <h2>🏘️ Villes et Délégations</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-name">Jendouba Ville</div>
+        <div>Capitale, centre administratif et commercial</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-name">Aïn Draham</div>
+        <div>Station climatique, forêts, architecture coloniale</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-name">Tabarka</div>
+        <div>Station balnéaire, port, festival de jazz</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-name">Fernana</div>
+        <div>Porte des montagnes, agriculture</div>
+      </div>
+    </div>
+
+    <p>Les 9 délégations sont : Jendouba, Aïn Draham, Balta Bou Aouane, Bou Salem, Fernana, Ghardimaou, Oued Meliz, Tabarka et Beni M'Tir.</p>
+
+    <h2>🚞 Infrastructures et Transports</h2>
+    <ul>
+      <li><b>Réseau ferroviaire :</b> Ligne Tunis-Ghardimaou (frontière algérienne)</li>
+      <li><b>Frontière terrestre :</b> Poste frontalier de Ghardimaou vers l'Algérie</li>
+      <li><b>Routes :</b> RN7, RN17, routes de montagne</li>
+      <li><b>Port de Tabarka :</b> Port de pêche et marina</li>
+      <li><b>Aéroport :</b> Aéroport international de Tabarka-Aïn Draham</li>
+    </ul>
+
+    <h2>🎭 Culture et Traditions</h2>
+    <ul>
+      <li><b>Festival international de Tabarka :</b> Jazz, world music</li>
+      <li><b>Traditions berbères :</b> Préservation des coutumes kroumires</li>
+      <li><b>Artisanat local :</b> Tapis kroumirs, poterie, vannerie</li>
+      <li><b>Cuisine montagnarde :</b> Plats à base de gibier, fromages locaux</li>
+      <li><b>Architecture :</b> Maisons en pierre, toits de tuiles rouges</li>
+    </ul>
+
+    <h2>🎓 Éducation et Recherche</h2>
+    <ul>
+      <li><b>Institut supérieur des sciences appliquées</b></li>
+      <li><b>Écoles forestières :</b> Formation en gestion forestière</li>
+      <li><b>Centres de recherche :</b> Archéologie, environnement</li>
+      <li><b>Lycées agricoles et forestiers</b></li>
+      <li><b>Université de Jendouba :</b> Facultés et instituts</li>
+    </ul>
+
+    <h2>💧 Climat et Hydrologie</h2>
+    <ul>
+      <li><span class="water-icon">💧</span> <b>Climat méditerranéen humide :</b> Pluies abondantes</li>
+      <li><span class="water-icon">💧</span> <b>Hivers froids :</b> Neige fréquente en altitude</li>
+      <li><span class="forest-icon">🌲</span> <b>Étés frais :</b> Températures agréables</li>
+      <li><span class="water-icon">💧</span> <b>Rivières permanentes :</b> Medjerda, Meliz, Khalled</li>
+      <li><span class="forest-icon">🌲</span> <b>Brouillards fréquents :</b> Humidité constante</li>
+    </ul>
+
+    <div class="highlight">
+      <p><b>💡 Trésor caché :</b> La région de Jendouba abrite des espèces végétales et animales uniques en Tunisie, 
+      dont certaines ne se trouvent que dans les forêts de Kroumirie. C'est aussi une zone importante pour 
+      l'observation des oiseaux migrateurs.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="index.html" class="btn">⬅ Retour à la carte de la Tunisie</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 - Carte Interactive de la Tunisie</p>
+    <p>Gouvernorat de Jendouba - Terre des montagnes et des ruines antiques</p>
+    <p style="font-size: 0.9em; margin-top: 10px; color: #bdc3c7;">"Là où les pierres romaines racontent des histoires et où les forêts anciennes gardent les secrets des montagnes"</p>
+  </footer>
+
+</body>
+</html>
+
+jandouba.html
+Affichage de Gabes.html en cours...

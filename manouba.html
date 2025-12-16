@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gouvernorat de la Manouba</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a5276 0%, #2e86c1 100%);
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      background-color: white;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 0 0 10px 10px;
+    }
+
+    img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      border: 5px solid #f8f9fa;
+    }
+
+    h2 {
+      color: #1a5276;
+      border-bottom: 3px solid #2e86c1;
+      padding-bottom: 10px;
+      margin-top: 30px;
+    }
+
+    ul {
+      line-height: 1.8;
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 28px;
+      background: linear-gradient(to right, #1a5276, #2e86c1);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #154360, #1a5276);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    
+    .highlight {
+      background: linear-gradient(135deg, #e8f4fc 0%, #d4e6f1 100%);
+      padding: 20px;
+      border-left: 6px solid #2e86c1;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    
+    li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 10px;
+    }
+    
+    li:before {
+      content: "🎓";
+      color: #1a5276;
+      position: absolute;
+      left: -20px;
+      top: 0;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-top: 5px solid #2e86c1;
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #1a5276;
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      font-size: 16px;
+      color: #555;
+      font-weight: 600;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .feature-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      display: block;
+      color: #1a5276;
+    }
+    
+    .feature-name {
+      color: #1a5276;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    
+    .quote {
+      font-style: italic;
+      color: #7f8c8d;
+      text-align: center;
+      padding: 20px;
+      border-top: 2px dashed #2e86c1;
+      border-bottom: 2px dashed #2e86c1;
+      margin: 25px 0;
+      font-size: 18px;
+    }
+    
+    .education-container {
+      background: linear-gradient(135deg, #e8f6f3 0%, #d1ece7 100%);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border: 2px solid #a3e4d7;
+    }
+    
+    .university-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .university-card {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #1a5276;
+    }
+    
+    .university-title {
+      color: #1a5276;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+    
+    .region-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    
+    .tag {
+      background: #d4e6f1;
+      color: #1a5276;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      border: 2px solid #aed6f1;
+    }
+    
+    .student-icon {
+      color: #8e44ad;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .research-icon {
+      color: #27ae60;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .culture-icon {
+      color: #d35400;
+      font-size: 20px;
+      margin-right: 5px;
+    }
+    
+    .green-container {
+      background: #fef9e7;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border-left: 5px solid #f1c40f;
+    }
+    
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .city-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      border-top: 4px solid #2e86c1;
+    }
+    
+    .city-name {
+      color: #1a5276;
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 style="font-size: 2.8em; margin-bottom: 10px;">🎓 Gouvernorat de la Manouba</h1>
+    <p style="font-size: 1.3em; margin: 0;">Pôle universitaire majeur et poumon vert du Grand Tunis</p>
+  </header>
+
+  <div class="container">
+
+    <img src="manouba.webp" alt="Campus universitaire et espaces verts de la Manouba">
+
+    <div class="quote">
+      "La Manouba, où le savoir prend racine dans les campus verdoyants, où l'innovation germe dans les laboratoires, et où la jeunesse construit l'avenir de la Tunisie"
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">1,137 km²</div>
+        <div class="stat-label">Superficie</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">420k+</div>
+        <div class="stat-label">Habitants</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Délégations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">70k+</div>
+        <div class="stat-label">Étudiants</div>
+      </div>
+    </div>
+
+    <div class="education-container">
+      <h3 style="color: #1a5276; margin-top: 0;">🏛️ Capitale Universitaire</h3>
+      <p>La Manouba est le principal pôle universitaire de Tunisie, abritant le plus grand nombre 
+      d'étudiants et d'institutions d'enseignement supérieur. C'est le cœur académique et intellectuel 
+      du pays, avec des campus réputés internationalement.</p>
+    </div>
+
+    <div class="green-container">
+      <h3 style="color: #f1c40f; margin-top: 0;">🌳 Poumon Vert du Grand Tunis</h3>
+      <p>Caractérisée par ses vastes espaces verts, ses forêts et ses zones agricoles préservées, 
+      la Manouba offre une qualité de vie exceptionnelle dans la région du Grand Tunis. 
+      C'est l'équilibre parfait entre développement urbain et préservation de l'environnement.</p>
+    </div>
+
+    <h2>📌 Informations Générales</h2>
+    <ul>
+      <li><b>Capitale :</b> La Manouba (المنوبة)</li>
+      <li><b>Région :</b> Nord de la Tunisie, partie du Grand Tunis</li>
+      <li><b>Population :</b> Environ 420 000 habitants</li>
+      <li><b>Superficie :</b> 1 137 km²</li>
+      <li><b>Création :</b> 31 juillet 2000 (démembrement du gouvernorat de Tunis)</li>
+      <li><b>Surnoms :</b> "Cité du Savoir", "Poumon Vert", "Capitale Universitaire"</li>
+    </ul>
+
+    <div class="highlight">
+      <p><b>🎓 Excellence académique :</b> La Manouba accueille plus de 70 000 étudiants répartis 
+      dans une quinzaine d'établissements d'enseignement supérieur. C'est le plus grand 
+      concentration universitaire de Tunisie et du Maghreb.</p>
+    </div>
+
+    <h2>🏛️ Universités et Grandes Écoles</h2>
+    <div class="university-grid">
+      <div class="university-card">
+        <div class="university-title">Université de la Manouba</div>
+        <div>Siège principal, 7 facultés, 25 000 étudiants, recherche avancée</div>
+      </div>
+      <div class="university-card">
+        <div class="university-title">École Nationale d'Ingénieurs (ENIT)</div>
+        <div>Formation d'ingénieurs d'excellence, partenariats internationaux</div>
+      </div>
+      <div class="university-card">
+        <div class="university-title">Institut Supérieur des Beaux-Arts</div>
+        <div>Formation artistique, créativité, design et arts plastiques</div>
+      </div>
+      <div class="university-card">
+        <div class="university-title">Institut Supérieur des Technologies</div>
+        <div>Formation technique spécialisée, innovation technologique</div>
+      </div>
+    </div>
+
+    <h2>🌿 Environnement et Qualité de Vie</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🌳</span>
+        <div class="feature-name">Forêts et Espaces Verts</div>
+        <div>Forêts classées, parcs urbains, ceinture verte</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏡</span>
+        <div class="feature-name">Urbanisme Maîtrisé</div>
+        <div>Densité raisonnable, quartiers résidentiels, qualité de l'air</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌾</span>
+        <div class="feature-name">Agriculture Périurbaine</div>
+        <div>Exploitations agricoles préservées, maraîchage local</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚴</span>
+        <div class="feature-name">Mobilité Douce</div>
+        <div>Pistes cyclables, espaces piétonniers, transports verts</div>
+      </div>
+    </div>
+
+    <h2>🏘️ Délégations et Communes</h2>
+    <div class="city-grid">
+      <div class="city-card">
+        <div class="city-name">Manouba Ville</div>
+        <div>Capitale administrative, centre universitaire, siège du gouvernorat</div>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Borj El Amri</div>
+        <div>Zone industrielle émergente, agriculture, développement économique</div>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Douar Hicher</div>
+        <div>Zone résidentielle importante, vie associative dynamique</div>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Jedaida</div>
+        <div>Commune agricole, traditions rurales préservées</div>
+      </div>
+    </div>
+
+    <p>Les 8 délégations sont : Manouba, Borj El Amri, Douar Hicher, Jedaida, El Battan, Mornaguia, Oued Ellil et Tebourba.</p>
+
+    <h2>💼 Économie et Développement</h2>
+    <ul>
+      <li><span class="student-icon">🎓</span> <b>Enseignement supérieur :</b> Premier employeur, économie du savoir</li>
+      <li><span class="research-icon">🔬</span> <b>Recherche et innovation :</b> Centres de R&D, startups, incubateurs</li>
+      <li><b>Industrie légère :</b> Zones industrielles, PME innovantes</li>
+      <li><b>Agriculture :</b> Cultures maraîchères, élevage, produits locaux</li>
+      <li><b>Services :</b> Services aux étudiants, restauration, hébergement</li>
+      <li><b>Commerce :</b> Centres commerciaux, commerces de proximité</li>
+    </ul>
+
+    <h2>🚗 Infrastructures et Mobilité</h2>
+    <ul>
+      <li><b>Réseau routier :</b> A4, RN7, RN8, bon maillage urbain</li>
+      <li><b>Transport en commun :</b> Métro léger (ligne 5), bus, taxis</li>
+      <li><b>Proximité :</b> 15 km de Tunis centre, 20 km de l'aéroport</li>
+      <li><b>Cyclabilité :</b> Réseau de pistes cyclables développé</li>
+      <li><b>Accessibilité :</b> Bonne desserte des campus universitaires</li>
+    </ul>
+
+    <h2>🎭 Vie Culturelle et Étudiante</h2>
+    <ul>
+      <li><span class="culture-icon">🎭</span> <b>Festivals universitaires :</b> Semaines culturelles, événements étudiants</li>
+      <li><b>Bibliothèques :</b> Bibliothèques universitaires, médiathèques</li>
+      <li><b>Théâtre et cinéma :</b> Salles universitaires, projections</li>
+      <li><b>Sports :</b> Complexes sportifs universitaires, clubs</li>
+      <li><b>Associations :</b> Vie associative riche, clubs étudiants</li>
+      <li><b>Restaurants et cafés :</b> Lieux de rencontre étudiants</li>
+    </ul>
+
+    <h2>🔬 Recherche et Innovation</h2>
+    <ul>
+      <li><b>Laboratoires de recherche :</b> Plus de 100 laboratoires universitaires</li>
+      <li><b>Centres d'excellence :</b> Technologies de l'information, biotechnologie</li>
+      <li><b>Partenariats :</b> Collaboration avec l'industrie et la recherche internationale</li>
+      <li><b>Incubateurs :</b> Soutien aux startups et projets innovants</li>
+      <li><b>Publications :</b> Production scientifique importante</li>
+      <li><b>Brevets :</b> Innovations technologiques protégées</li>
+    </ul>
+
+    <h2>🌍 Développement Durable</h2>
+    <ul>
+      <li><b>Énergies renouvelables :</b> Panneaux solaires sur les campus</li>
+      <li><b>Gestion des déchets :</b> Tri sélectif, compostage universitaire</li>
+      <li><b>Mobilité verte :</b> Vélos en libre-service, navettes électriques</li>
+      <li><b>Bâtiments écologiques :</b> Constructions durables sur les campus</li>
+      <li><b>Agriculture urbaine :</b> Jardins partagés, fermes pédagogiques</li>
+      <li><b>Éducation environnementale :</b> Programmes de sensibilisation</li>
+    </ul>
+
+    <h2>🏛️ Patrimoine et Histoire</h2>
+    <ul>
+      <li><b>Palais de la Manouba :</b> Résidence beylicale du 19ème siècle</li>
+      <li><b>Mosquée Sidi Ali Azouz :</b> Patrimoine architectural religieux</li>
+      <li><b>Dar El Bey :</b> Architecture traditionnelle tunisoise</li>
+      <li><b>Sites archéologiques :</b> Vestiges romains et byzantins</li>
+      <li><b>Archives nationales :</b> Conservation du patrimoine documentaire</li>
+      <li><b>Traditions :</b> Fêtes locales, artisanat préservé</li>
+    </ul>
+
+    <div class="highlight">
+      <p><b>💡 Campus intelligent :</b> L'Université de la Manouba développe un projet de 
+      "Smart Campus" intégrant les technologies numériques, les énergies renouvelables 
+      et la gestion intelligente des ressources pour créer un environnement universitaire 
+      durable et innovant.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="index.html" class="btn">⬅ Retour à la carte de la Tunisie</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025 - Carte Interactive de la Tunisie</p>
+    <p>Gouvernorat de la Manouba - Pôle universitaire majeur et poumon vert</p>
+    <p style="font-size: 0.9em; margin-top: 10px; color: #bdc3c7;">"Là où les arbres de la connaissance côtoient les forêts centenaires, où chaque campus est un jardin du savoir, et où la jeunesse éclaire l'avenir"</p>
+  </footer>
+
+</body>
+</html>

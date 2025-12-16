@@ -1,0 +1,26 @@
+/* Titre */
+h1 {
+    color: #FF69B4;        /* rose vif */
+    font-weight: bold;      /* gras */
+    font-family: 'Georgia', serif; /* police élégante */
+    text-align: left;       /* aligné à gauche */
+    margin: 20px 0;         /* marges haut et bas */
+}
+
+body {
+    background-color: #f5f0e1;  /* fond beige clair */
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+footer {
+    margin-top: 40px;
+    padding: 15px;
+    background-color: #FF69B4; /* rose assorti au titre */
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    border-top: 2px solid #e066a1;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
